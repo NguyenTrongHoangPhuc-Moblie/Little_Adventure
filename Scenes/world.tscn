@@ -1,0 +1,123 @@
+[gd_scene load_steps=21 format=3 uid="uid://bfy7pr5w68hiw"]
+
+[ext_resource type="MeshLibrary" uid="uid://b676kki3f6uec" path="res://Titles/Ttile.tres" id="1_a02cp"]
+[ext_resource type="Script" uid="uid://bscco0fnmvgba" path="res://addons/proton_scatter/src/scatter.gd" id="2_ikia7"]
+[ext_resource type="Script" uid="uid://bugt80bprxgt5" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="3_7yui6"]
+[ext_resource type="Script" uid="uid://bi5ov7amxbagf" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="4_c5t2i"]
+[ext_resource type="Script" uid="uid://dmv47vyxokkxj" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="5_e0ngr"]
+[ext_resource type="Script" uid="uid://lpeq6nhwhlip" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="6_kn0ld"]
+[ext_resource type="Script" uid="uid://b0wdepsej5d35" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="7_hgpy0"]
+[ext_resource type="Script" uid="uid://bofnvfsviqr0d" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="8_t2t4p"]
+[ext_resource type="Script" uid="uid://2dxhml4087a2" path="res://addons/proton_scatter/src/scatter_item.gd" id="9_0pcbe"]
+[ext_resource type="Script" uid="uid://bds1itx6h3m0x" path="res://addons/proton_scatter/src/scatter_shape.gd" id="10_axeuq"]
+[ext_resource type="Script" uid="uid://dylgstnrecplc" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="11_1cojt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ikia7"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_7yui6"]
+sky_material = SubResource("ProceduralSkyMaterial_ikia7")
+
+[sub_resource type="Environment" id="Environment_c5t2i"]
+background_mode = 2
+sky = SubResource("Sky_7yui6")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="Resource" id="Resource_yq1aw"]
+script = ExtResource("5_e0ngr")
+amount = 50
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_pyn1s"]
+script = ExtResource("6_kn0ld")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(0, 360, 0)
+scale = Vector3(0.1, 0.1, 0.1)
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = false
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_no8kt"]
+script = ExtResource("7_hgpy0")
+iterations = 3
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = true
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = true
+reference_frame = 0
+
+[sub_resource type="Resource" id="Resource_xbk3s"]
+script = ExtResource("8_t2t4p")
+ray_direction = Vector3(0, -1, 0)
+ray_length = 5.0
+ray_offset = 5.0
+remove_points_on_miss = false
+align_with_collision_normal = false
+max_slope = 90.0
+collision_mask = 1
+exclude_mask = 0
+enabled = true
+override_global_seed = false
+custom_seed = 0
+restrict_height = false
+reference_frame = 0
+
+[sub_resource type="Resource" id="Resource_i4fjy"]
+script = ExtResource("3_7yui6")
+stack = Array[ExtResource("4_c5t2i")]([SubResource("Resource_yq1aw"), SubResource("Resource_pyn1s"), SubResource("Resource_no8kt"), SubResource("Resource_xbk3s")])
+
+[sub_resource type="Resource" id="Resource_ikia7"]
+script = ExtResource("11_1cojt")
+radius = 32.0934
+metadata/_custom_type_script = "uid://dylgstnrecplc"
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_c5t2i")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="GridMap" type="GridMap" parent="."]
+visible = false
+mesh_library = ExtResource("1_a02cp")
+cell_size = Vector3(3, 3, 3)
+cell_scale = 5.925
+data = {
+"cells": PackedInt32Array(65532, 65532, 0, 65532, 65533, 0, 65532, 65534, 0, 65533, 65534, 0, 65534, 65534, 0, 65535, 65534, 0, 65535, 65535, 0, 65534, 65535, 0, 65533, 65535, 0, 65532, 65535, 0, 65535, 65533, 0, 65534, 65533, 0, 65533, 65533, 0, 65533, 65532, 0, 65534, 65532, 0, 65535, 65532, 0, 65531, 1, 0, 65532, 1, 0, 65533, 1, 0, 65534, 1, 0, 65535, 2, 0, 0, 2, 0, 1, 2, 0, 1, 1, 0, 0, 1, 0, 65535, 1, 0, 65535, 0, 0, 65534, 0, 0, 65533, 0, 0, 65531, 0, 0, 65531, 65535, 0, 65532, 0, 0, 65532, 2, 0, 65531, 2, 0, 65533, 2, 0, 65534, 2, 0, 65534, 3, 0, 2, 2, 0, 3, 2, 0, 3, 1, 0, 2, 1, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 4, 1, 0, 4, 0, 0, 3, 0, 0, 2, 65535, 0, 1, 65535, 0, 1, 65534, 0, 0, 65534, 0, 0, 65533, 0, 0, 65532, 0, 0, 65535, 0, 1, 65533, 0, 1, 65532, 0, 2, 65532, 0, 2, 65533, 0, 3, 65533, 0, 4, 65533, 0, 4, 65534, 0, 5, 65533, 0, 3, 65534, 0, 2, 65534, 0, 5, 65534, 0, 4, 65535, 0, 3, 65535, 0, 5, 65535, 0, 6, 65535, 0, 5, 0, 0, 6, 0, 0, 5, 1, 0, 5, 2, 0, 4, 2, 0, 65533, 3, 0, 65532, 3, 0, 65531, 3, 0, 65535, 3, 0, 0, 3, 0, 1, 3, 0, 2, 3, 0, 3, 4, 0, 4, 4, 0, 5, 4, 0, 4, 3, 0, 5, 3, 0, 3, 3, 0, 1, 4, 0, 0, 4, 0, 65535, 4, 0, 65534, 4, 0, 65533, 4, 0, 65532, 4, 0, 65531, 4, 0, 0, 5, 0, 1, 5, 0, 2, 5, 0, 3, 5, 0, 2, 4, 0, 131068, 1, 0, 131068, 0, 0, 131069, 0, 0, 131069, 65535, 0, 131068, 65535, 0, 131069, 1, 0, 131070, 1, 0, 131067, 3, 1, 131068, 3, 1, 131069, 4, 2, 65539, 3, 2)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Trees" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.112243, 0)
+script = ExtResource("2_ikia7")
+modifier_stack = SubResource("Resource_i4fjy")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+metadata/_custom_type_script = "uid://bscco0fnmvgba"
+
+[node name="ScatterItem" type="Node3D" parent="Trees"]
+script = ExtResource("9_0pcbe")
+source_scale_multiplier = 2.025
+path = "uid://7eb5ixisfqk7"
+
+[node name="ScatterShape" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("10_axeuq")
+shape = SubResource("Resource_ikia7")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 34)

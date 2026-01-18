@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyhxkniny2d7b"]
+
+[ext_resource type="PackedScene" uid="uid://bm6vpqcy14l7f" path="res://Models/Enviroments/Plan/Plan.fbx" id="1_ly0yl"]
+
+[node name="Plan" instance=ExtResource("1_ly0yl")]

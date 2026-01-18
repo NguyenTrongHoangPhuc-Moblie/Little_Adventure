@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://db6o7kah8h83v"]
+
+[ext_resource type="PackedScene" uid="uid://dhd0s1pul7wbw" path="res://Models/Enviroments/Tree/Tree.fbx" id="1_hxlyh"]
+
+[node name="Tree" instance=ExtResource("1_hxlyh")]

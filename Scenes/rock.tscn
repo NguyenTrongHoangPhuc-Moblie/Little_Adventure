@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://blf75n600r236"]
+
+[ext_resource type="PackedScene" uid="uid://curyoyebqxj4h" path="res://Models/Enviroments/Rock/Rock.fbx" id="1_lgx4v"]
+
+[node name="Rock" instance=ExtResource("1_lgx4v")]

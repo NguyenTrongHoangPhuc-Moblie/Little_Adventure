@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmd0cm40w3vqb"]
+
+[ext_resource type="PackedScene" uid="uid://dyhxkniny2d7b" path="res://Scenes/plan.tscn" id="2_fp2oq"]
+[ext_resource type="PackedScene" uid="uid://7eb5ixisfqk7" path="res://Scenes/tree_03.tscn" id="3_fp2oq"]
+[ext_resource type="PackedScene" uid="uid://blf75n600r236" path="res://Scenes/rock.tscn" id="3_yosvi"]
+
+[node name="Title" type="Node3D"]
+
+[node name="Plan" parent="." instance=ExtResource("2_fp2oq")]
+
+[node name="Rock" parent="." instance=ExtResource("3_yosvi")]
+
+[node name="Tree" parent="." instance=ExtResource("3_fp2oq")]

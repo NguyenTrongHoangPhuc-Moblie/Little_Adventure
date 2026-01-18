@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://7eb5ixisfqk7"]
+
+[ext_resource type="PackedScene" uid="uid://dqd7j2tpmqvue" path="res://Models/Enviroments/Tree/Tree.fbx" id="1_p8344"]
+[ext_resource type="Shader" uid="uid://2knrwnrjmo23" path="res://Scenes/tree_03.gdshader" id="2_q426c"]
+[ext_resource type="Texture2D" uid="uid://bykpunm4e3sha" path="res://Models/Enviroments/Tree/leaf.png" id="3_yp7gw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yp7gw"]
+render_priority = 0
+shader = ExtResource("2_q426c")
+shader_parameter/alpha_scissor_threshold = 0.0
+shader_parameter/specular = 1.0
+shader_parameter/roughness = 0.0
+shader_parameter/face_tint = 0.05
+shader_parameter/Leaf_Texture = ExtResource("3_yp7gw")
+shader_parameter/Leaf_UV_Scale = Vector2(1, 1)
+shader_parameter/Leaf_Tint_Base = Color(0, 0, 0, 1)
+shader_parameter/Leaf_Tint_Highlight = Color(0.305124, 0.709088, 0.363899, 1)
+shader_parameter/Leaf_Tint_Str = 0.0
+shader_parameter/Texture_As_Brightness = true
+shader_parameter/Brightness = 8.0
+shader_parameter/Leaf_Emmisive_Color = Color(0, 0, 0, 1)
+shader_parameter/Leaf_Emissive_Str = 0.0
+shader_parameter/Trunk_UV_Scale = Vector2(1, 1)
+shader_parameter/Trunk_Tint = Color(0, 0, 0, 1)
+shader_parameter/Trunk_Tint_Str = 0.0
+shader_parameter/F_Texture_As_Brightness = true
+shader_parameter/F_Brightness = 8.0
+shader_parameter/frost_amount = 0.0
+shader_parameter/frost_fade = 1.0
+shader_parameter/Frost_Color = Color(1, 1, 1, 1)
+shader_parameter/Wind_Enable = true
+shader_parameter/wind_color_shift = Color(0, 0, 0, 1)
+shader_parameter/wind_color_strength = 0.0
+shader_parameter/wind_strength = 0.15
+shader_parameter/wind_direction_rads = 0.869
+shader_parameter/sway_multiplier = 0.0
+shader_parameter/jitter_multiplier = 0.75
+shader_parameter/deform_multiplier = 0.0
+shader_parameter/bend_multiplier = 0.0
+
+[node name="Tree" instance=ExtResource("1_p8344")]
+
+[node name="tree" parent="." index="0"]
+surface_material_override/1 = SubResource("ShaderMaterial_yp7gw")
